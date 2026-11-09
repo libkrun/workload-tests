@@ -1,0 +1,5 @@
+ARG WORKLOAD_IMAGE
+FROM ${WORKLOAD_IMAGE}
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends wrk dnsperf time && rm -rf /var/lib/apt/lists/*
+COPY entrypoint.py /usr/local/libexec/workload-entrypoint.py
+RUN dpkg-query -W -f='${Package}\t${Version}\n' > /usr/local/libexec/workload-packages.tsv
